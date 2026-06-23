@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PostUp — Turn Your Grind Into Content</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --black:#07070A;
+  --surface:#0F0F14;
+  --surface2:#16161E;
+  --surface3:#1E1E28;
+  --border:#252530;
+  --border2:#32323F;
+  --purple:#7B6CF0;
+  --purple2:#9D91F5;
+  --purple-dim:rgba(123,108,240,0.12);
+  --purple-glow:rgba(123,108,240,0.25);
+  --teal:#18C9A8;
+  --teal-dim:rgba(24,201,168,0.12);
+  --amber:#F0A530;
+  --amber-dim:rgba(240,165,48,0.12);
+  --coral:#F05A3A;
+  --white:#F4F4FA;
+  --text:#E8E8F0;
+  --text2:#9090A8;
+  --text3:#505060;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--black);color:var(--text);overflow-x:hidden;line-height:1.6}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:0 40px;height:64px;display:flex;align-items:center;gap:40px;border-bottom:1px solid transparent;transition:all .3s;backdrop-filter:blur(0)}
+nav.scrolled{background:rgba(7,7,10,0.9);border-bottom-color:var(--border);backdrop-filter:blur(16px)}
+.nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.nav-logo-mark{width:34px;height:34px;background:var(--purple);border-radius:9px;display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:15px;color:#fff;flex-shrink:0}
+.nav-logo-text{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:18px;color:var(--white);letter-spacing:-.3px}
+.nav-links{display:flex;align-items:center;gap:28px;margin-left:auto}
+.nav-links a{font-size:14px;color:var(--text2);text-decoration:none;transition:color .2s}
+.nav-links a:hover{color:var(--white)}
+.nav-cta{background:var(--purple);color:#fff;padding:8px 20px;border-radius:8px;font-size:14px;font-weight:600;text-decoration:none;transition:all .2s;border:none;cursor:pointer}
+.nav-cta:hover{background:#6457D0;transform:translateY(-1px)}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:100px 24px 80px;position:relative;overflow:hidden}
+.hero-glow{position:absolute;top:20%;left:50%;transform:translateX(-50%);width:600px;height:600px;background:radial-gradient(circle,rgba(123,108,240,0.15) 0%,transparent 70%);pointer-events:none}
+.hero-tag{display:inline-flex;align-items:center;gap:8px;background:var(--purple-dim);border:1px solid rgba(123,108,240,0.3);border-radius:20px;padding:6px 14px;font-size:12px;font-weight:600;color:var(--purple2);margin-bottom:28px;letter-spacing:.04em;text-transform:uppercase}
+.hero-tag-dot{width:6px;height:6px;border-radius:50%;background:var(--purple2);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+h1{font-family:'Space Grotesk',sans-serif;font-size:clamp(44px,7vw,84px);font-weight:700;line-height:1.04;letter-spacing:-2px;color:var(--white);margin-bottom:24px;max-width:900px}
+h1 .accent{color:var(--purple2)}
+h1 .line2{display:block}
+.hero-sub{font-size:clamp(16px,2vw,20px);color:var(--text2);max-width:560px;margin:0 auto 40px;line-height:1.6}
+.hero-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:64px}
+.btn-hero{padding:14px 28px;border-radius:10px;font-size:15px;font-weight:600;text-decoration:none;transition:all .2s;border:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.btn-hero-primary{background:var(--purple);color:#fff}
+.btn-hero-primary:hover{background:#6457D0;transform:translateY(-2px)}
+.btn-hero-secondary{background:var(--surface2);color:var(--text);border:1px solid var(--border2)}
+.btn-hero-secondary:hover{background:var(--surface3);transform:translateY(-2px)}
+.hero-stats{display:flex;gap:40px;justify-content:center;flex-wrap:wrap}
+.hero-stat{text-align:center}
+.hero-stat-val{font-family:'Space Grotesk',sans-serif;font-size:28px;font-weight:700;color:var(--white);letter-spacing:-1px}
+.hero-stat-label{font-size:12px;color:var(--text3);margin-top:2px}
+
+/* SOCIAL PROOF */
+.ticker{background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:16px 0;overflow:hidden;white-space:nowrap}
+.ticker-inner{display:inline-flex;gap:48px;animation:ticker 20s linear infinite}
+@keyframes ticker{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+.ticker-item{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--text3);flex-shrink:0}
+.ticker-item span{color:var(--text2);font-weight:500}
+.ticker-dot{width:4px;height:4px;border-radius:50%;background:var(--border2)}
+
+/* SECTIONS */
+section{padding:96px 24px}
+.section-inner{max-width:1100px;margin:0 auto}
+.section-tag{font-size:11px;font-weight:700;color:var(--purple2);text-transform:uppercase;letter-spacing:.1em;margin-bottom:12px}
+h2{font-family:'Space Grotesk',sans-serif;font-size:clamp(32px,5vw,52px);font-weight:700;letter-spacing:-1.5px;color:var(--white);line-height:1.1;margin-bottom:16px}
+.section-sub{font-size:18px;color:var(--text2);max-width:560px;line-height:1.6}
+
+/* HOW IT WORKS */
+.how-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border:1px solid var(--border);border-radius:16px;overflow:hidden;margin-top:56px}
+.how-step{background:var(--surface);padding:36px 32px;position:relative}
+.how-step:hover{background:var(--surface2)}
+.step-num{font-family:'Space Grotesk',sans-serif;font-size:48px;font-weight:700;color:var(--border2);line-height:1;margin-bottom:20px}
+.step-icon{font-size:28px;margin-bottom:14px}
+.step-title{font-family:'Space Grotesk',sans-serif;font-size:20px;font-weight:600;color:var(--white);margin-bottom:8px}
+.step-desc{font-size:14px;color:var(--text2);line-height:1.6}
+.step-arrow{position:absolute;top:50%;right:-14px;transform:translateY(-50%);width:28px;height:28px;background:var(--surface3);border:1px solid var(--border2);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--text3);font-size:12px;z-index:1}
+.how-step:last-child .step-arrow{display:none}
+
+/* FEATURES */
+.features-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:56px}
+.feat-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:28px 28px;transition:all .2s;position:relative;overflow:hidden}
+.feat-card:hover{border-color:var(--border2);background:var(--surface2)}
+.feat-card.large{grid-column:span 2}
+.feat-accent{position:absolute;top:0;right:0;width:120px;height:120px;border-radius:0 16px 0 0;opacity:.06}
+.feat-icon-wrap{width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;margin-bottom:16px}
+.feat-icon-purple{background:var(--purple-dim)}
+.feat-icon-teal{background:var(--teal-dim)}
+.feat-icon-amber{background:var(--amber-dim)}
+.feat-title{font-family:'Space Grotesk',sans-serif;font-size:20px;font-weight:600;color:var(--white);margin-bottom:8px}
+.feat-desc{font-size:14px;color:var(--text2);line-height:1.6;max-width:480px}
+.feat-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
+.feat-tag{font-size:11px;font-weight:600;padding:3px 10px;border-radius:20px;background:var(--surface3);color:var(--text3);border:1px solid var(--border)}
+
+/* DEMO MOCKUP */
+.demo-wrap{margin-top:56px;background:var(--surface);border:1px solid var(--border);border-radius:20px;overflow:hidden}
+.demo-bar{background:var(--surface2);padding:14px 20px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--border)}
+.demo-dots{display:flex;gap:6px}
+.demo-dot{width:10px;height:10px;border-radius:50%}
+.demo-url{flex:1;background:var(--surface3);border-radius:6px;padding:5px 12px;font-size:12px;color:var(--text3);text-align:center;max-width:300px;margin:0 auto}
+.demo-body{display:grid;grid-template-columns:220px 1fr;min-height:480px}
+.demo-sidebar{background:var(--surface2);border-right:1px solid var(--border);padding:16px}
+.demo-nav-item{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:8px;font-size:12px;color:var(--text3);margin-bottom:2px;cursor:default}
+.demo-nav-item.active{background:var(--purple-dim);color:var(--purple2)}
+.demo-content{padding:24px;overflow:hidden}
+.demo-page-title{font-family:'Space Grotesk',sans-serif;font-size:18px;font-weight:700;color:var(--white);margin-bottom:4px}
+.demo-page-sub{font-size:12px;color:var(--text3);margin-bottom:20px}
+.demo-tabs{display:flex;gap:2px;background:var(--surface2);border-radius:8px;padding:3px;margin-bottom:16px;width:fit-content}
+.demo-tab{padding:5px 14px;border-radius:6px;font-size:11px;font-weight:600;color:var(--text3);cursor:pointer}
+.demo-tab.active{background:var(--purple);color:#fff}
+.demo-upload{border:1.5px dashed var(--border2);border-radius:10px;padding:20px;text-align:center;margin-bottom:14px}
+.demo-upload-icon{font-size:24px;margin-bottom:6px}
+.demo-upload-text{font-size:12px;font-weight:600;color:var(--text2)}
+.demo-upload-sub{font-size:10px;color:var(--text3)}
+.demo-clips{display:flex;flex-direction:column;gap:5px}
+.demo-clip{display:flex;align-items:center;gap:8px;background:var(--surface2);border-radius:7px;padding:7px 10px;border:1px solid var(--border)}
+.demo-clip-thumb{width:36px;height:24px;background:var(--purple-dim);border-radius:4px;font-size:10px;display:flex;align-items:center;justify-content:center;color:var(--purple2);flex-shrink:0}
+.demo-clip-name{font-size:11px;color:var(--text);flex:1}
+.demo-clip-badge{font-size:9px;font-weight:700;padding:2px 7px;border-radius:10px;background:rgba(24,201,168,0.15);color:var(--teal)}
+.demo-gen-btn{background:var(--purple);border:none;border-radius:8px;color:#fff;font-size:12px;font-weight:700;padding:9px 18px;cursor:pointer;width:100%;margin-top:12px;transition:background .2s}
+.demo-gen-btn:hover{background:#6457D0}
+
+/* CREATOR TYPES */
+.creator-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:56px}
+.creator-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:24px 20px;text-align:center;transition:all .2s;cursor:default}
+.creator-card:hover{border-color:var(--border2);background:var(--surface2);transform:translateY(-3px)}
+.creator-emoji{font-size:32px;margin-bottom:12px}
+.creator-name{font-family:'Space Grotesk',sans-serif;font-size:16px;font-weight:600;color:var(--white);margin-bottom:6px}
+.creator-desc{font-size:12px;color:var(--text2);line-height:1.5}
+
+/* GAME FILM SECTION */
+.gamefilm-layout{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;margin-top:56px}
+.gamefilm-visual{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:24px;overflow:hidden}
+.gf-top{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.gf-title-text{font-size:14px;font-weight:600;color:var(--text)}
+.gf-badge{font-size:10px;font-weight:700;padding:2px 8px;border-radius:10px;background:rgba(24,201,168,0.15);color:var(--teal);margin-left:auto}
+.timeline-wrap{background:var(--surface2);border-radius:10px;padding:14px;margin-bottom:14px}
+.tl{position:relative;height:32px;background:var(--surface3);border-radius:6px;overflow:hidden;margin-bottom:8px}
+.tl-seg{position:absolute;top:4px;bottom:4px;border-radius:3px;background:var(--purple)}
+.tl-seg.t{background:var(--teal)}
+.tl-seg.a{background:var(--amber)}
+.tl-labels{display:flex;justify-content:space-between;font-size:9px;color:var(--text3)}
+.moment-pills{display:flex;gap:5px;flex-wrap:wrap}
+.mpill{font-size:10px;font-weight:600;padding:3px 9px;border-radius:10px}
+.mpill-p{background:var(--purple-dim);color:var(--purple2)}
+.mpill-t{background:var(--teal-dim);color:var(--teal)}
+.mpill-a{background:var(--amber-dim);color:var(--amber)}
+.clip-stack{display:flex;flex-direction:column;gap:6px;margin-top:14px}
+.cs-item{display:flex;align-items:center;gap:10px;background:var(--surface2);border-radius:8px;padding:8px 12px;border:1px solid var(--border)}
+.cs-thumb{width:40px;height:28px;border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0}
+.cs-thumb-p{background:var(--purple-dim);color:var(--purple2)}
+.cs-thumb-t{background:var(--teal-dim);color:var(--teal)}
+.cs-thumb-a{background:var(--amber-dim);color:var(--amber)}
+.cs-info{flex:1}
+.cs-title{font-size:12px;font-weight:600;color:var(--text)}
+.cs-meta{font-size:10px;color:var(--text3)}
+.cs-score{font-size:12px;font-weight:700;color:var(--purple2)}
+.gamefilm-points{display:flex;flex-direction:column;gap:20px}
+.gfp-item{display:flex;gap:16px;align-items:flex-start}
+.gfp-icon{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.gfp-title{font-size:16px;font-weight:600;color:var(--white);margin-bottom:4px}
+.gfp-desc{font-size:14px;color:var(--text2);line-height:1.5}
+
+/* OUTPUT TYPES */
+.outputs-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:56px}
+.output-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:22px 20px;transition:border-color .2s}
+.output-card:hover{border-color:var(--border2)}
+.output-icon{font-size:24px;margin-bottom:12px}
+.output-title{font-family:'Space Grotesk',sans-serif;font-size:16px;font-weight:600;color:var(--white);margin-bottom:6px}
+.output-desc{font-size:13px;color:var(--text2);line-height:1.5}
+.output-new{display:inline-block;font-size:9px;font-weight:700;padding:2px 7px;border-radius:10px;background:rgba(24,201,168,0.15);color:var(--teal);margin-top:8px;text-transform:uppercase;letter-spacing:.05em}
+
+/* PRICING */
+.pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:56px}
+.price-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:28px;position:relative;transition:all .2s}
+.price-card:hover{background:var(--surface2)}
+.price-card.featured{border-color:var(--purple);background:var(--surface2)}
+.price-pop{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--purple);color:#fff;font-size:10px;font-weight:700;padding:4px 14px;border-radius:20px;text-transform:uppercase;letter-spacing:.06em;white-space:nowrap}
+.plan-name{font-size:13px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:.08em;margin-bottom:10px}
+.plan-price{font-family:'Space Grotesk',sans-serif;font-size:42px;font-weight:700;color:var(--white);letter-spacing:-1.5px;line-height:1}
+.plan-price sup{font-size:20px;vertical-align:top;margin-top:8px;font-weight:600}
+.plan-price sub{font-size:16px;color:var(--text2);font-weight:400;font-family:'Inter',sans-serif;letter-spacing:0}
+.plan-desc{font-size:13px;color:var(--text2);margin:10px 0 20px;line-height:1.5}
+.plan-divider{border:none;border-top:1px solid var(--border);margin-bottom:20px}
+.plan-feats{display:flex;flex-direction:column;gap:10px;margin-bottom:24px}
+.plan-feat{display:flex;align-items:flex-start;gap:8px;font-size:13px;color:var(--text2);line-height:1.4}
+.feat-check{width:16px;height:16px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:9px;flex-shrink:0;margin-top:1px}
+.feat-check-yes{background:rgba(24,201,168,0.2);color:var(--teal)}
+.feat-check-new{background:var(--purple-dim);color:var(--purple2)}
+.feat-check-no{background:var(--surface3);color:var(--text3)}
+.plan-btn{display:block;text-align:center;padding:11px;border-radius:9px;font-size:14px;font-weight:600;text-decoration:none;transition:all .2s;border:none;cursor:pointer;width:100%}
+.plan-btn-primary{background:var(--purple);color:#fff}
+.plan-btn-primary:hover{background:#6457D0}
+.plan-btn-secondary{background:var(--surface3);color:var(--text);border:1px solid var(--border2)}
+.plan-btn-secondary:hover{background:var(--surface2)}
+
+/* TESTIMONIALS */
+.testimonials{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:56px}
+.testi-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:22px 20px;transition:border-color .2s}
+.testi-card:hover{border-color:var(--border2)}
+.testi-stars{color:var(--amber);font-size:13px;margin-bottom:12px;letter-spacing:1px}
+.testi-quote{font-size:14px;color:var(--text);line-height:1.7;margin-bottom:16px;font-style:italic}
+.testi-author{display:flex;align-items:center;gap:10px}
+.testi-avatar{width:36px;height:36px;border-radius:50%;background:var(--purple-dim);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;color:var(--purple2);flex-shrink:0}
+.testi-name{font-size:13px;font-weight:600;color:var(--white)}
+.testi-handle{font-size:11px;color:var(--text3)}
+
+/* FAQ */
+.faq-list{margin-top:56px;display:flex;flex-direction:column;gap:2px}
+.faq-item{background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden;transition:border-color .2s}
+.faq-item:hover{border-color:var(--border2)}
+.faq-q{display:flex;align-items:center;justify-content:space-between;padding:20px 24px;cursor:pointer;font-size:15px;font-weight:500;color:var(--white)}
+.faq-arrow{font-size:20px;color:var(--text3);transition:transform .25s}
+.faq-item.open .faq-arrow{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .3s;font-size:14px;color:var(--text2);line-height:1.7}
+.faq-item.open .faq-a{max-height:200px}
+.faq-a-inner{padding:0 24px 20px}
+
+/* CTA SECTION */
+.cta-section{padding:96px 24px;text-align:center;position:relative;overflow:hidden}
+.cta-glow{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:500px;height:500px;background:radial-gradient(circle,rgba(123,108,240,0.12) 0%,transparent 70%);pointer-events:none}
+.cta-section h2{font-family:'Space Grotesk',sans-serif;font-size:clamp(36px,6vw,64px);font-weight:700;color:var(--white);letter-spacing:-2px;margin-bottom:16px;max-width:800px;margin-left:auto;margin-right:auto}
+.cta-section p{font-size:18px;color:var(--text2);margin-bottom:36px}
+
+/* FOOTER */
+footer{background:var(--surface);border-top:1px solid var(--border);padding:48px 40px 32px}
+.footer-inner{max-width:1100px;margin:0 auto}
+.footer-top{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:40px;margin-bottom:40px}
+.footer-logo{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.footer-tagline{font-size:13px;color:var(--text3);line-height:1.6;max-width:220px}
+.footer-col-title{font-size:12px;font-weight:700;color:var(--text2);text-transform:uppercase;letter-spacing:.08em;margin-bottom:14px}
+.footer-links{display:flex;flex-direction:column;gap:8px}
+.footer-links a{font-size:13px;color:var(--text3);text-decoration:none;transition:color .2s}
+.footer-links a:hover{color:var(--text)}
+.footer-bottom{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--border);padding-top:24px;flex-wrap:wrap;gap:12px}
+.footer-copy{font-size:12px;color:var(--text3)}
+.footer-socials{display:flex;gap:16px}
+.footer-socials a{font-size:12px;color:var(--text3);text-decoration:none;transition:color .2s}
+.footer-socials a:hover{color:var(--text)}
+
+/* MOBILE NAV */
+.mobile-menu-btn{display:none;background:none;border:none;color:var(--text);font-size:22px;cursor:pointer}
+
+@media(max-width:900px){
+  nav{padding:0 20px}
+  .nav-links{display:none}
+  .mobile-menu-btn{display:block}
+  .how-grid{grid-template-columns:1fr;gap:1px}
+  .step-arrow{display:none!important}
+  .features-grid{grid-template-columns:1fr}
+  .feat-card.large{grid-column:span 1}
+  .creator-grid{grid-template-columns:repeat(2,1fr)}
+  .outputs-grid{grid-template-columns:1fr 1fr}
+  .pricing-grid{grid-template-columns:1fr}
+  .testimonials{grid-template-columns:1fr}
+  .gamefilm-layout{grid-template-columns:1fr}
+  .footer-top{grid-template-columns:1fr 1fr}
+  .demo-body{grid-template-columns:1fr}
+  .demo-sidebar{display:none}
+}
+@media(max-width:600px){
+  .creator-grid{grid-template-columns:1fr}
+  .outputs-grid{grid-template-columns:1fr}
+  .footer-top{grid-template-columns:1fr}
+  h2{letter-spacing:-1px}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#" class="nav-logo">
+    <div class="nav-logo-mark">P↑</div>
+    <span class="nav-logo-text">PostUp</span>
+  </a>
+  <div class="nav-links">
+    <a href="#how">How it works</a>
+    <a href="#features">Features</a>
+    <a href="#gamefilm">Game film</a>
+    <a href="#pricing">Pricing</a>
+  </div>
+  <a href="#pricing" class="nav-cta" style="margin-left:auto">Start free</a>
+  <button class="mobile-menu-btn" onclick="toggleMobileMenu()">☰</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-tag">
+    <span class="hero-tag-dot"></span>
+    AI-powered athlete content OS
+  </div>
+  <h1>Your daily grind.<br><span class="accent line2">Daily content.</span></h1>
+  <p class="hero-sub">Upload 10 clips from your session and PostUp builds 5 ready-to-post reels, writes your captions, and plans your whole week. Built for hoopers, gym creators, and fashion-sport athletes.</p>
+  <div class="hero-actions">
+    <a href="#pricing" class="btn-hero btn-hero-primary">Start for free ↗</a>
+    <a href="#how" class="btn-hero btn-hero-secondary">See how it works</a>
+  </div>
+  <div class="hero-stats">
+    <div class="hero-stat"><div class="hero-stat-val">10 clips</div><div class="hero-stat-label">you upload</div></div>
+    <div class="hero-stat"><div class="hero-stat-val" style="color:var(--purple2)">→</div><div class="hero-stat-label"></div></div>
+    <div class="hero-stat"><div class="hero-stat-val">5 reels</div><div class="hero-stat-label">PostUp creates</div></div>
+    <div class="hero-stat"><div class="hero-stat-val" style="color:var(--purple2)">+</div><div class="hero-stat-label"></div></div>
+    <div class="hero-stat"><div class="hero-stat-val">0 hrs</div><div class="hero-stat-label">editing time</div></div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-inner">
+    <span class="ticker-item">🏀 <span>Basketball highlights</span></span>
+    <span class="ticker-dot"></span>
+    <span class="ticker-item">🏋️ <span>Gym session reels</span></span>
+    <span class="ticker-dot"></span>
+    <span class="ticker-item">👟 <span>Fit check content</span></span>
+    <span class="ticker-dot"></span>
+    <span class="ticker-item">🎬 <span>Auto captions</span></span>
+    <span class="ticker-dot"></span>
+    <span class="ticker-item">📅 <span>Weekly schedules</span></span>
+    <span class="ticker-dot"></span>
+    <span class="ticker-item">🔥 <span>Viral hook reels</span></span>
+    <span class="ticker-dot"></span>
+    <span class="ticker-item">🎥 <span>Full game film</span></span>
+    <span class="ticker-dot"></span>
+    <span class="ticker-item">📊 <span>Performance cards</span></span>
+    <span class="ticker-dot"></span>
+    <span class="ticker-item">🏀 <span>Basketball highlights</span></span>
+    <span class="ticker-dot"></span>
+    <span class="ticker-item">🏋️ <span>Gym session reels</span></span>
+    <span class="ticker-dot"></span>
+    <span class="ticker-item">👟 <span>Fit check content</span></span>
+    <span class="ticker-dot"></span>
+    <span class="ticker-item">🎬 <span>Auto captions</span></span>
+    <span class="ticker-dot"></span>
+    <span class="ticker-item">📅 <span>Weekly schedules</span></span>
+    <span class="ticker-dot"></span>
+    <span class="ticker-item">🔥 <span>Viral hook reels</span></span>
+    <span class="ticker-dot"></span>
+    <span class="ticker-item">🎥 <span>Full game film</span></span>
+    <span class="ticker-dot"></span>
+    <span class="ticker-item">📊 <span>Performance cards</span></span>
+  </div>
+</div>
+
+<!-- HOW IT WORKS -->
+<section id="how">
+  <div class="section-inner">
+    <div class="section-tag">How it works</div>
+    <h2>Three steps from footage to feed</h2>
+    <p class="section-sub">No editing apps, no caption writing, no staring at a blank screen. PostUp handles everything between the court and the post.</p>
+    <div class="how-grid">
+      <div class="how-step">
+        <div class="step-num">01</div>
+        <div class="step-icon">📁</div>
+        <div class="step-title">Upload your clips</div>
+        <div class="step-desc">Drop up to 10 raw videos from your session — gym drills, court footage, fit checks, lifestyle moments. Any phone quality works.</div>
+        <div class="step-arrow">→</div>
+      </div>
+      <div class="how-step">
+        <div class="step-num">02</div>
+        <div class="step-icon">🤖</div>
+        <div class="step-title">AI builds your reels</div>
+        <div class="step-desc">PostUp selects the best moments from each clip, assembles 5 different reel formats, adds captions, matches trending audio, and formats for 9:16.</div>
+        <div class="step-arrow">→</div>
+      </div>
+      <div class="how-step">
+        <div class="step-num">03</div>
+        <div class="step-icon">📲</div>
+        <div class="step-title">Download and post</div>
+        <div class="step-desc">Five finished reels land in your library with captions, hashtag sets, and a suggested posting schedule. Copy, post, done.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- APP DEMO -->
+<section style="padding:0 24px 96px">
+  <div class="section-inner">
+    <div class="demo-wrap">
+      <div class="demo-bar">
+        <div class="demo-dots">
+          <div class="demo-dot" style="background:#FF5F56"></div>
+          <div class="demo-dot" style="background:#FFBD2E"></div>
+          <div class="demo-dot" style="background:#27C93F"></div>
+        </div>
+        <div class="demo-url">postupapp.co/dashboard</div>
+      </div>
+      <div class="demo-body">
+        <div class="demo-sidebar">
+          <div style="display:flex;align-items:center;gap:8px;padding:8px 10px;margin-bottom:16px">
+            <div style="width:28px;height:28px;background:var(--purple);border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#fff;flex-shrink:0">P↑</div>
+            <span style="font-size:13px;font-weight:700;color:var(--white)">PostUp</span>
+          </div>
+          <div class="demo-nav-item active">🎬 Daily clips</div>
+          <div class="demo-nav-item">🎥 Game film</div>
+          <div class="demo-nav-item">💡 Content ideas</div>
+          <div class="demo-nav-item">📅 Schedule</div>
+          <div class="demo-nav-item">📁 My reels</div>
+        </div>
+        <div class="demo-content">
+          <div class="demo-page-title">Daily session clips</div>
+          <div class="demo-page-sub">Upload today's footage → PostUp builds 5 reels</div>
+          <div class="demo-tabs">
+            <div class="demo-tab active">Upload</div>
+            <div class="demo-tab">Describe</div>
+            <div class="demo-tab">Your reels</div>
+          </div>
+          <div class="demo-upload">
+            <div class="demo-upload-icon">📁</div>
+            <div class="demo-upload-text">Drop your clips here</div>
+            <div class="demo-upload-sub">Up to 10 clips · MP4, MOV</div>
+          </div>
+          <div class="demo-clips">
+            <div class="demo-clip"><div class="demo-clip-thumb">▶</div><span class="demo-clip-name">gym_session_01.mp4</span><span style="font-size:10px;color:var(--text3)">0:34</span><span class="demo-clip-badge">Ready</span></div>
+            <div class="demo-clip"><div class="demo-clip-thumb">▶</div><span class="demo-clip-name">threes_drill.mp4</span><span style="font-size:10px;color:var(--text3)">1:12</span><span class="demo-clip-badge">Ready</span></div>
+            <div class="demo-clip"><div class="demo-clip-thumb">▶</div><span class="demo-clip-name">fit_check_nike.mp4</span><span style="font-size:10px;color:var(--text3)">0:18</span><span class="demo-clip-badge">Ready</span></div>
+          </div>
+          <button class="demo-gen-btn">Generate my 5 reels →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section id="features">
+  <div class="section-inner">
+    <div class="section-tag">Features</div>
+    <h2>Everything an athlete-creator needs</h2>
+    <p class="section-sub">PostUp is the only platform built specifically for athletes who create content — not generic creators, not gym brands.</p>
+    <div class="features-grid">
+      <div class="feat-card">
+        <div class="feat-icon-wrap feat-icon-purple">🎬</div>
+        <div class="feat-title">5 reel formats, automatically</div>
+        <div class="feat-desc">Every upload generates a highlight reel, grind clip, fit check, vlog cut, and hook reel — five different formats for five different posting moments.</div>
+        <div class="feat-tags">
+          <span class="feat-tag">Highlight</span>
+          <span class="feat-tag">Grind clip</span>
+          <span class="feat-tag">Fit check</span>
+          <span class="feat-tag">Vlog cut</span>
+          <span class="feat-tag">Hook reel</span>
+        </div>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon-wrap feat-icon-teal">🤖</div>
+        <div class="feat-title">AI captions in your voice</div>
+        <div class="feat-desc">Describe your session and PostUp writes TikTok hooks, Instagram captions, story concepts, and hashtag sets that sound like a real athlete — not a brand.</div>
+        <div class="feat-tags">
+          <span class="feat-tag">TikTok hooks</span>
+          <span class="feat-tag">IG captions</span>
+          <span class="feat-tag">Story concepts</span>
+          <span class="feat-tag">Hashtag sets</span>
+        </div>
+      </div>
+      <div class="feat-card large">
+        <div class="feat-icon-wrap feat-icon-amber">💡</div>
+        <div class="feat-title">Weekly content ideas — tailored to your niche</div>
+        <div class="feat-desc">Every Monday, PostUp drops 6 content ideas specific to your creator type — hooper, gym creator, fashion-sport, lifestyle, football, combat sports, and more. Each idea comes with a proven hook, a description of what to film, and a caption ready to copy. Never stare at a blank screen again.</div>
+        <div class="feat-tags">
+          <span class="feat-tag">🏀 Hooper</span>
+          <span class="feat-tag">🏋️ Gym creator</span>
+          <span class="feat-tag">👟 Fashion-sport</span>
+          <span class="feat-tag">🌅 Lifestyle</span>
+          <span class="feat-tag">⚽ Football</span>
+          <span class="feat-tag">🥊 Combat sports</span>
+        </div>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon-wrap feat-icon-purple">📅</div>
+        <div class="feat-title">Auto content calendar</div>
+        <div class="feat-desc">Based on your posting frequency and best times for your audience, PostUp builds your whole week's schedule and tells you exactly what to create each day.</div>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon-wrap feat-icon-teal">📈</div>
+        <div class="feat-title">Trend alerts</div>
+        <div class="feat-desc">PostUp monitors what's blowing up in your niche right now and sends you an alert when there's a format or trend you should jump on today.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CREATOR TYPES -->
+<section style="padding:48px 24px 96px">
+  <div class="section-inner">
+    <div class="section-tag">Who it's for</div>
+    <h2>Built for every athlete-creator</h2>
+    <p class="section-sub">Whatever sport you play, PostUp understands your content world and speaks your language.</p>
+    <div class="creator-grid">
+      <div class="creator-card">
+        <div class="creator-emoji">🏀</div>
+        <div class="creator-name">Hoopers</div>
+        <div class="creator-desc">Court footage, handles, threes, game film, sneaker culture, and the basketball lifestyle.</div>
+      </div>
+      <div class="creator-card">
+        <div class="creator-emoji">🏋️</div>
+        <div class="creator-name">Gym creators</div>
+        <div class="creator-desc">PR moments, full workout reels, transformation series, and honest training takes.</div>
+      </div>
+      <div class="creator-card">
+        <div class="creator-emoji">👟</div>
+        <div class="creator-name">Fashion-sport</div>
+        <div class="creator-desc">Fit checks, brand drops, styled court fits, and the aesthetic where sport meets culture.</div>
+      </div>
+      <div class="creator-card">
+        <div class="creator-emoji">🌅</div>
+        <div class="creator-name">Lifestyle athletes</div>
+        <div class="creator-desc">Day-in-the-life, morning routines, real talk moments, and the grind behind the game.</div>
+      </div>
+      <div class="creator-card">
+        <div class="creator-emoji">⚽</div>
+        <div class="creator-name">Footballers</div>
+        <div class="creator-desc">Skills drills, match highlights, pre-match routines, and boot reviews from real sessions.</div>
+      </div>
+      <div class="creator-card">
+        <div class="creator-emoji">🥊</div>
+        <div class="creator-name">Combat sports</div>
+        <div class="creator-desc">Sparring clips, technique breakdowns, fight camp vlogs, and competition results.</div>
+      </div>
+      <div class="creator-card">
+        <div class="creator-emoji">🏃</div>
+        <div class="creator-name">Runners</div>
+        <div class="creator-desc">PB attempts, route walkthroughs, weekly mileage logs, and gear reviews after real use.</div>
+      </div>
+      <div class="creator-card">
+        <div class="creator-emoji">⚡</div>
+        <div class="creator-name">Other sports</div>
+        <div class="creator-desc">Tennis, swimming, skating, AFL, cricket — if you train and create, PostUp works for you.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GAME FILM -->
+<section id="gamefilm" style="background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
+  <div class="section-inner">
+    <div class="gamefilm-layout">
+      <div>
+        <div class="section-tag">Game film mode</div>
+        <h2>One game. A whole week of content.</h2>
+        <p class="section-sub" style="margin-bottom:32px">Upload your full game footage — pickup run, league match, training session. PostUp scans every minute, finds every highlight, and turns them into a complete content week.</p>
+        <div class="gamefilm-points">
+          <div class="gfp-item">
+            <div class="gfp-icon feat-icon-purple">🎥</div>
+            <div><div class="gfp-title">AI scans the whole game</div><div class="gfp-desc">Detects scoring plays, assists, athleticism, defence, and big moments — tagged and scored 0–100.</div></div>
+          </div>
+          <div class="gfp-item">
+            <div class="gfp-icon feat-icon-teal">✂️</div>
+            <div><div class="gfp-title">You review and select</div><div class="gfp-desc">See every detected moment on a visual timeline. Include what you want, skip the rest.</div></div>
+          </div>
+          <div class="gfp-item">
+            <div class="gfp-icon feat-icon-amber">📦</div>
+            <div><div class="gfp-title">PostUp builds everything</div><div class="gfp-desc">Full highlight reel, Top 5 countdown, individual clips, performance card, and your 7-day drip schedule.</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="gamefilm-visual">
+        <div class="gf-top">
+          <span style="font-size:16px">🎥</span>
+          <span class="gf-title-text">sunday_pickup_run.mp4 · 38 min</span>
+          <span class="gf-badge">17 moments found</span>
+        </div>
+        <div class="timeline-wrap">
+          <div class="tl">
+            <div class="tl-seg" style="left:5%;width:2.5%"></div>
+            <div class="tl-seg" style="left:12%;width:2%"></div>
+            <div class="tl-seg t" style="left:18%;width:3%"></div>
+            <div class="tl-seg" style="left:26%;width:2.5%"></div>
+            <div class="tl-seg" style="left:33%;width:2%"></div>
+            <div class="tl-seg t" style="left:41%;width:3.5%"></div>
+            <div class="tl-seg a" style="left:49%;width:2%"></div>
+            <div class="tl-seg" style="left:55%;width:2.5%"></div>
+            <div class="tl-seg t" style="left:62%;width:2%"></div>
+            <div class="tl-seg" style="left:68%;width:3%"></div>
+            <div class="tl-seg" style="left:76%;width:2.5%"></div>
+            <div class="tl-seg a" style="left:83%;width:2%"></div>
+            <div class="tl-seg" style="left:91%;width:3%"></div>
+          </div>
+          <div class="tl-labels"><span>0:00</span><span>9:30</span><span>19:00</span><span>28:30</span><span>38:00</span></div>
+        </div>
+        <div class="moment-pills" style="margin-bottom:16px">
+          <span class="mpill mpill-p">7 buckets</span>
+          <span class="mpill mpill-t">4 assists</span>
+          <span class="mpill mpill-a">3 handles</span>
+          <span class="mpill mpill-p">2 steals</span>
+          <span class="mpill mpill-a">1 three</span>
+        </div>
+        <div class="clip-stack">
+          <div class="cs-item"><div class="cs-thumb cs-thumb-p">🔥</div><div class="cs-info"><div class="cs-title">Steal + fast break finish</div><div class="cs-meta">24:09 · 11 sec</div></div><div class="cs-score">96</div></div>
+          <div class="cs-item"><div class="cs-thumb cs-thumb-t">🎯</div><div class="cs-info"><div class="cs-title">No-look pass in transition</div><div class="cs-meta">16:22 · 7 sec</div></div><div class="cs-score">91</div></div>
+          <div class="cs-item"><div class="cs-thumb cs-thumb-p">🔥</div><div class="cs-info"><div class="cs-title">Pull-up mid-range off the dribble</div><div class="cs-meta">2:14 · 8 sec</div></div><div class="cs-score">94</div></div>
+          <div class="cs-item" style="opacity:.5"><div class="cs-thumb cs-thumb-a">⚡</div><div class="cs-info"><div class="cs-title">+ 14 more moments detected</div><div class="cs-meta">View all in app</div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OUTPUT TYPES -->
+<section>
+  <div class="section-inner">
+    <div class="section-tag">What you get</div>
+    <h2>Every format covered</h2>
+    <p class="section-sub">PostUp doesn't just clip — it builds every output format you need across TikTok and Instagram.</p>
+    <div class="outputs-grid">
+      <div class="output-card">
+        <div class="output-icon">🎬</div>
+        <div class="output-title">Full highlight reel</div>
+        <div class="output-desc">60–90 seconds of your best moments stitched together, scored to music, and formatted for 9:16.</div>
+      </div>
+      <div class="output-card">
+        <div class="output-icon">🔥</div>
+        <div class="output-title">Top 5 plays countdown</div>
+        <div class="output-desc">Your 5 highest-scored moments assembled as a ranked countdown reel with text overlays. Built-in viral format.</div>
+        <span class="output-new">New</span>
+      </div>
+      <div class="output-card">
+        <div class="output-icon">✂️</div>
+        <div class="output-title">Individual clips</div>
+        <div class="output-desc">Every detected highlight as its own 6–15 second standalone clip. Post one a day all week from one upload.</div>
+      </div>
+      <div class="output-card">
+        <div class="output-icon">📊</div>
+        <div class="output-title">Performance card</div>
+        <div class="output-desc">A visual stat card — points, assists, highlights detected — designed to post as a story or reel intro.</div>
+        <span class="output-new">New</span>
+      </div>
+      <div class="output-card">
+        <div class="output-icon">📅</div>
+        <div class="output-title">7-day drip schedule</div>
+        <div class="output-desc">PostUp tells you exactly what to post each day of the week so one game becomes seven days of content.</div>
+      </div>
+      <div class="output-card">
+        <div class="output-icon">✍️</div>
+        <div class="output-title">AI captions + hashtags</div>
+        <div class="output-desc">Every reel comes with TikTok hooks, Instagram captions, and 5 hashtag sets — all written in your voice.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing" style="background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
+  <div class="section-inner">
+    <div class="section-tag" style="text-align:center">Pricing</div>
+    <h2 style="text-align:center">Start free. Scale as you grow.</h2>
+    <p class="section-sub" style="text-align:center;margin:0 auto 0">No credit card required. Cancel any time. Your first session is always free.</p>
+    <div class="pricing-grid">
+      <div class="price-card">
+        <div class="plan-name">Free</div>
+        <div class="plan-price"><sup>$</sup>0<sub>/mo</sub></div>
+        <div class="plan-desc">Try PostUp on your first session. No card needed.</div>
+        <hr class="plan-divider">
+        <div class="plan-feats">
+          <div class="plan-feat"><div class="feat-check feat-check-yes">✓</div>1 full session (5 reels)</div>
+          <div class="plan-feat"><div class="feat-check feat-check-yes">✓</div>AI captions + hooks</div>
+          <div class="plan-feat"><div class="feat-check feat-check-yes">✓</div>All 5 reel formats</div>
+          <div class="plan-feat"><div class="feat-check feat-check-no">✗</div>PostUp watermark on reels</div>
+          <div class="plan-feat"><div class="feat-check feat-check-no">✗</div>Game film mode</div>
+          <div class="plan-feat"><div class="feat-check feat-check-no">✗</div>Content calendar</div>
+        </div>
+        <button class="plan-btn plan-btn-secondary" onclick="alert('Sign up coming soon!')">Start free</button>
+      </div>
+      <div class="price-card featured">
+        <div class="price-pop">Most popular</div>
+        <div class="plan-name">Creator</div>
+        <div class="plan-price"><sup>$</sup>19<sub>/mo</sub></div>
+        <div class="plan-desc">For athletes posting 3–5x per week who want their content handled.</div>
+        <hr class="plan-divider">
+        <div class="plan-feats">
+          <div class="plan-feat"><div class="feat-check feat-check-yes">✓</div>8 daily sessions/month (40 reels)</div>
+          <div class="plan-feat"><div class="feat-check feat-check-yes">✓</div>No watermark</div>
+          <div class="plan-feat"><div class="feat-check feat-check-yes">✓</div>AI captions + hashtags</div>
+          <div class="plan-feat"><div class="feat-check feat-check-yes">✓</div>Weekly content ideas</div>
+          <div class="plan-feat"><div class="feat-check feat-check-new">★</div>2 game film uploads/month</div>
+          <div class="plan-feat"><div class="feat-check feat-check-new">★</div>Content library</div>
+        </div>
+        <button class="plan-btn plan-btn-primary" onclick="alert('Sign up coming soon!')">Get Creator</button>
+      </div>
+      <div class="price-card">
+        <div class="plan-name">Pro</div>
+        <div class="plan-price"><sup>$</sup>39<sub>/mo</sub></div>
+        <div class="plan-desc">For serious athlete-creators who post daily and want every feature.</div>
+        <hr class="plan-divider">
+        <div class="plan-feats">
+          <div class="plan-feat"><div class="feat-check feat-check-yes">✓</div>Unlimited daily sessions</div>
+          <div class="plan-feat"><div class="feat-check feat-check-yes">✓</div>Everything in Creator</div>
+          <div class="plan-feat"><div class="feat-check feat-check-new">★</div>8 game film uploads/month</div>
+          <div class="plan-feat"><div class="feat-check feat-check-new">★</div>Top 5 plays countdown reel</div>
+          <div class="plan-feat"><div class="feat-check feat-check-new">★</div>Performance card + stats</div>
+          <div class="plan-feat"><div class="feat-check feat-check-new">★</div>7-day drip post schedule</div>
+        </div>
+        <button class="plan-btn plan-btn-secondary" onclick="alert('Sign up coming soon!')">Get Pro</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section>
+  <div class="section-inner">
+    <div class="section-tag">What creators say</div>
+    <h2>Athletes who post daily use PostUp</h2>
+    <div class="testimonials">
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <div class="testi-quote">"I used to spend 2 hours after every session trying to write captions. PostUp does it in 30 seconds and honestly the hooks are better than anything I'd write myself."</div>
+        <div class="testi-author"><div class="testi-avatar">JK</div><div><div class="testi-name">Jordan K.</div><div class="testi-handle">@jkhoops · 47K followers</div></div></div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <div class="testi-quote">"The game film mode is insane. I uploaded my Sunday pickup game and got a full highlight reel, 17 individual clips, AND a 7-day posting schedule. From one upload."</div>
+        <div class="testi-author"><div class="testi-avatar">MC</div><div><div class="testi-name">Marcus C.</div><div class="testi-handle">@marcuscourtside · 28K followers</div></div></div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <div class="testi-quote">"I'm a gym creator but also into fashion. PostUp is the only tool that actually gets that I'm both. The fit check reel format alone is worth the subscription."</div>
+        <div class="testi-author"><div class="testi-avatar">AV</div><div><div class="testi-name">Aisha V.</div><div class="testi-handle">@aishalifts · 62K followers</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section style="background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:80px 24px">
+  <div class="section-inner">
+    <div class="section-tag">FAQ</div>
+    <h2>Questions answered</h2>
+    <div class="faq-list">
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-q">Do I need to know how to edit video? <span class="faq-arrow">+</span></div>
+        <div class="faq-a"><div class="faq-a-inner">Not at all. PostUp handles all the editing. You upload raw clips from your phone, describe your session, and PostUp builds the finished reels. The only thing you do is download and post.</div></div>
+      </div>
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-q">What quality footage do I need? <span class="faq-arrow">+</span></div>
+        <div class="faq-a"><div class="faq-a-inner">Phone footage works perfectly. You don't need a camera crew or professional gear. The AI works with any standard video from an iPhone or Android — vertical or horizontal, indoors or outdoors.</div></div>
+      </div>
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-q">How long does processing take? <span class="faq-arrow">+</span></div>
+        <div class="faq-a"><div class="faq-a-inner">Daily sessions with up to 10 clips take around 3 minutes to process. Game film up to 40 minutes takes around 8 minutes. You'll get a notification when your reels are ready to download.</div></div>
+      </div>
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-q">Can I use PostUp for any sport? <span class="faq-arrow">+</span></div>
+        <div class="faq-a"><div class="faq-a-inner">Yes. PostUp is built for basketball players specifically, but the content engine works for any sport — gym, football, combat sports, running, skating, tennis, and more. You pick your creator type during onboarding and everything adjusts.</div></div>
+      </div>
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-q">What happens to my footage? <span class="faq-arrow">+</span></div>
+        <div class="faq-a"><div class="faq-a-inner">Your footage is stored securely and only used to generate your reels. We never share or use your content for anything else. You can delete your footage and outputs at any time from your account.</div></div>
+      </div>
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-q">Can I cancel any time? <span class="faq-arrow">+</span></div>
+        <div class="faq-a"><div class="faq-a-inner">Yes, always. No contracts, no cancellation fees. If you cancel, you keep access until the end of your billing period and all your downloaded reels are yours to keep.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="cta-glow"></div>
+  <div class="section-tag">Get started</div>
+  <h2>Stop thinking about content.<br>Start posting it.</h2>
+  <p>Your first session is free. No card needed. Takes 2 minutes to set up.</p>
+  <div class="hero-actions">
+    <a href="#pricing" class="btn-hero btn-hero-primary">Start for free ↗</a>
+    <a href="#how" class="btn-hero btn-hero-secondary">See how it works</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div>
+        <div class="footer-logo">
+          <div class="nav-logo-mark">P↑</div>
+          <span class="nav-logo-text">PostUp</span>
+        </div>
+        <div class="footer-tagline">The AI content OS for athlete-creators. Turn your daily grind into daily content.</div>
+      </div>
+      <div>
+        <div class="footer-col-title">Product</div>
+        <div class="footer-links">
+          <a href="#how">How it works</a>
+          <a href="#features">Features</a>
+          <a href="#gamefilm">Game film mode</a>
+          <a href="#pricing">Pricing</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Creator types</div>
+        <div class="footer-links">
+          <a href="#">Hoopers</a>
+          <a href="#">Gym creators</a>
+          <a href="#">Fashion-sport</a>
+          <a href="#">Lifestyle athletes</a>
+          <a href="#">Footballers</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Company</div>
+        <div class="footer-links">
+          <a href="#">About</a>
+          <a href="#">Blog</a>
+          <a href="#">Privacy</a>
+          <a href="#">Terms</a>
+          <a href="#">Contact</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2026 PostUp. Built for athletes who create.</div>
+      <div class="footer-socials">
+        <a href="#">TikTok</a>
+        <a href="#">Instagram</a>
+        <a href="#">Twitter / X</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+window.addEventListener('scroll',()=>{
+  document.getElementById('nav').classList.toggle('scrolled',window.scrollY>20);
+});
+
+function toggleFaq(item){
+  const wasOpen=item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(i=>i.classList.remove('open'));
+  if(!wasOpen) item.classList.add('open');
+}
+
+function toggleMobileMenu(){
+  const links=document.querySelector('.nav-links');
+  if(links.style.display==='flex'){
+    links.style.display='none';
+  } else {
+    links.style.cssText='display:flex;flex-direction:column;position:fixed;top:64px;left:0;right:0;background:rgba(7,7,10,0.98);padding:20px 24px;gap:16px;border-bottom:1px solid var(--border);z-index:99;backdrop-filter:blur(16px)';
+  }
+}
+
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',e=>{
+    const href=a.getAttribute('href');
+    if(href==='#') return;
+    const target=document.querySelector(href);
+    if(target){e.preventDefault();target.scrollIntoView({behavior:'smooth',block:'start'});}
+    const links=document.querySelector('.nav-links');
+    if(window.innerWidth<=900) links.style.display='none';
+  });
+});
+</script>
+</body>
+</html>
